@@ -1,3 +1,14 @@
+# Starts a simple HTTP server for the files in this folder.
+PORT ?= 8000
+HUB_URL ?= https://uta.cloudbank.2i2c.cloud
+PYTHON := $(shell command -v python3 || command -v python)
+
 start:
-	@echo "The Makefile contains the command to start up a simple HTTP server exposing the files in this directory."
-	python -m http.server
+	@echo "Starting a simple HTTP server for the files in this folder..."
+	@if [ -n "$$JUPYTERHUB_SERVICE_PREFIX" ]; then \
+		echo "👉 Open your page here: $(HUB_URL)$${JUPYTERHUB_SERVICE_PREFIX}proxy/$(PORT)/"; \
+	else \
+		echo "👉 Open your page here: http://localhost:$(PORT)/"; \
+	fi
+	@echo "   (Leave this terminal open. Press Ctrl+C to stop the server.)"
+	@$(PYTHON) -m http.server $(PORT)
